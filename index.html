@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temporizador de Lavadora</title>
+    <!-- Incluye Tailwind CSS para un estilo moderno y responsivo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Pantalla de Inicio con Atajos -->
+    <div id="startScreen" class="screen active">
+        <h1 class="text-3xl font-bold mb-2 text-gray-800">Temporizador de Lavadora</h1>
+        <p class="text-gray-600 mb-6">Selecciona una opción para comenzar.</p>
+        <button id="startBtn" class="btn btn-green">Iniciar Lavado</button>
+        <button id="enableWakeLockBtn" class="btn btn-blue !py-3 text-sm">Mantener Pantalla Activa (Desactivado)</button>
+        <div class="my-6 flex items-center">
+            <div class="flex-grow border-t border-gray-300"></div>
+            <span class="flex-shrink mx-4 text-gray-500 text-sm font-semibold">Atajos de Etapa</span>
+            <div class="flex-grow border-t border-gray-300"></div>
+        </div>
+        <button id="goToWashShortcutBtn" class="btn btn-blue !py-3 text-sm">Saltar a Lavado Inicial</button>
+        <button id="goToFirstRinseShortcutBtn" class="btn btn-blue !py-3 text-sm">Saltar a Primer Enjuague</button>
+        <button id="goToFinalShortcutBtn" class="btn btn-blue !py-3 text-sm">Saltar a Decisión Final</button>
+    </div>
+
+    <!-- Pantalla del Temporizador (reutilizada para todos los ciclos) -->
+    <div id="timerScreen" class="screen">
+        <h2 id="cycleTitle" class="text-xl font-semibold mb-4 text-gray-700">Lavado Inicial</h2>
+        <h1 class="text-5xl font-extrabold mb-8 text-gray-900" id="timerDisplay">15:55</h1>
+        <button id="detenerBtn" class="btn btn-red hidden">Detener Alarma</button>
+    </div>
+
+    <!-- Pantalla de Transición para iniciar el primer enjuague -->
+    <div id="firstRinsePromptScreen" class="screen">
+        <h1 class="text-3xl font-bold mb-6 text-gray-800">Lavado Inicial Completo</h1>
+        <button id="startFirstRinseBtn" class="btn btn-green">Iniciar Primer Enjuague</button>
+    </div>
+
+    <!-- Pantalla de Decisión Final (Enjuague Adicional) -->
+    <div id="finalScreen" class="screen">
+        <h1 class="text-3xl font-bold mb-6 text-gray-800">¿Enjuague Adicional?</h1>
+        <p class="text-5xl mb-8">?</p>
+        <button id="enjuagueAdicionalBtn" class="btn btn-blue">Sí, Enjuague Adicional</button>
+        <button id="finalizarBtn" class="btn btn-green">No, Finalizar</button>
+    </div>
+
+    <!-- Pantalla de Completado -->
+    <div id="completedScreen" class="screen">
+        <h1 class="text-3xl font-bold mb-6 text-gray-800">¡Lavado Completado!</h1>
+        <p class="text-xl text-gray-600 mb-8">Tu ropa está lista.</p>
+        <button id="restartAppBtn" class="btn btn-green">Reiniciar Aplicación</button>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
